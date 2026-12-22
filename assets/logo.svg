@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200" role="img" aria-label="SuaraJadiOrder logo">
+  <rect width="720" height="200" rx="28" fill="#064E3B"/>
+  <g transform="translate(18 20)"><rect x="34" y="62" width="10" height="36" rx="5" fill="#A3E635"/><rect x="52" y="48" width="10" height="64" rx="5" fill="#FFFFFF"/><rect x="70" y="58" width="10" height="44" rx="5" fill="#A3E635"/><path d="M92 96 l14 14 l26 -30" stroke="#FFFFFF" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="196" y="96" font-family="Inter, 'Plus Jakarta Sans', Arial, sans-serif" font-size="44" font-weight="800" fill="#FFFFFF">SuaraJadiOrder</text>
+  <text x="198" y="136" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="500" fill="#A3E635">Voice note berantakan. Pesanan jadi rapi.</text>
+</svg>
