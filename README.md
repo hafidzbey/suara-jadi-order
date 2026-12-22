@@ -6,7 +6,6 @@
 <p align="center"><strong>Voice note berantakan. Pesanan jadi rapi.</strong></p>
 <p align="center">
   <img alt="Status" src="https://img.shields.io/badge/status-prototype%20approved-064E3B">
-  <img alt="Founder" src="https://img.shields.io/badge/founder-Abdulloh%20Hafidz-111827">
 </p>
 
 ## Status
@@ -43,7 +42,7 @@ Seller UMKM Indonesia (kuliner, fashion, produk rumahan) dengan 10–100 pesanan
 - [ ] Interview 10 seller dari jaringan opt-in, 5 jadi beta.
 - [ ] MVP voice asli: upload audio → transkripsi → parser → akun seller.
 - [ ] Riwayat pesanan dan katalog harga per toko.
-- [ ] Bundel dengan AdminRapi Chat untuk seller yang sama.
+- [ ] Bundel dengan ChatTertata untuk seller yang sama.
 
 ## Catatan stack produk ini
 
@@ -79,10 +78,7 @@ Prinsip: rahasia hanya lewat environment variables (lihat `.env.example`, tanpa 
 | Tipografi | Headline: sans-serif geometris tebal (Inter/Plus Jakarta Sans). Body: Inter. Angka invoice: tabular nums agar total mudah dibaca. |
 | Voice/tone | Bahasa Indonesia membumi, langsung ke hasil. Janji kecil yang bisa dibuktikan: rapi dalam hitungan detik, bukan otomasi ajaib. |
 
-## Founder
-
-Dibangun oleh **Abdulloh Hafidz** (Hafidz Dev) — full-stack developer & SEO dari Indonesia.
-Portfolio: [abdullohhafidz.web.id](https://abdullohhafidz.web.id)
+## Prinsip
 
 Produk ini bagian dari portofolio 10 produk yang dibangun bertahap dengan prinsip:
 produk benar-benar dipakai user nyata dulu, baru fitur dan credit menyusul.
