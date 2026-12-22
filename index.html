@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuaraJadiOrder — Prototipe Demo Voice-to-Order UMKM</title>
+<style>
+  :root{
+    --ink:#10231c; --pine:#0b3d2e; --pine2:#0e513c; --lime:#c6f16d; --lime2:#9fe870;
+    --cream:#f7f4ea; --paper:#fffdf6; --line:#e3ddc9; --muted:#5c6b62; --amber:#ffb340;
+    --radius:20px; --shadow:0 18px 40px rgba(11,61,46,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* HERO */
+  header.hero{background:radial-gradient(900px 480px at 85% -10%,#17614a 0%,var(--pine) 55%);color:#fff;overflow:hidden}
+  .hero-inner{padding:44px 0 40px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em}
+  .logo-mark{width:38px;height:38px;border-radius:11px;background:var(--lime);display:grid;place-items:center;flex:none}
+  .logo-mark svg{width:22px;height:22px}
+  .badge-demo{background:var(--amber);color:#3a2400;font-weight:800;font-size:12px;letter-spacing:.06em;padding:7px 12px;border-radius:999px;text-transform:uppercase}
+  h1{font-size:clamp(38px,7.2vw,68px);line-height:1.02;letter-spacing:-.03em;font-weight:900;margin:34px 0 16px;max-width:760px}
+  h1 .hl{color:var(--lime)}
+  .hero-sub{font-size:clamp(16px,2.4vw,20px);color:#d8e8dd;max-width:640px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;list-style:none}
+  .hero-points li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600}
+  .hero-points li b{color:var(--lime)}
+  .honest{margin-top:26px;background:rgba(255,179,64,.14);border:1px solid rgba(255,179,64,.55);color:#ffe3b3;border-radius:14px;padding:14px 16px;font-size:14px;max-width:760px}
+  .honest b{color:#ffd27a}
+  /* APP */
+  main{padding:34px 0 70px}
+  .grid{display:grid;grid-template-columns:1fr;gap:22px}
+  @media(min-width:920px){.grid{grid-template-columns:1fr 1fr;align-items:start}.col-output{position:sticky;top:20px}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .step-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pine2)}
+  .step-tag .n{width:24px;height:24px;border-radius:50%;background:var(--pine);color:var(--lime);display:grid;place-items:center;font-size:13px}
+  h2{font-size:24px;letter-spacing:-.02em;margin:10px 0 6px}
+  .hint{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .chip{border:1.5px solid var(--pine);background:#fff;color:var(--pine);font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+  .chip:hover,.chip.active{background:var(--pine);color:var(--lime)}
+  textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-size:16px;background:#fff;resize:vertical;min-height:132px}
+  textarea:focus,input:focus{outline:3px solid rgba(159,232,112,.65);border-color:var(--pine2)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:14px;min-height:52px;padding:14px 20px;font-size:16px}
+  .btn-primary{background:var(--pine);color:var(--lime);width:100%;margin-top:14px}
+  .btn-primary:hover{background:var(--pine2)}
+  .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);min-height:48px;font-size:15px}
+  .btn-ghost:hover{border-color:var(--pine)}
+  .parse-note{font-size:13px;color:var(--muted);margin-top:10px;min-height:20px}
+  .fields{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:18px}
+  @media(min-width:560px){.fields{grid-template-columns:1fr 1fr}.fields .full{grid-column:1/-1}}
+  label.flabel{display:block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  input[type=text],input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;font-size:16px;background:#fff}
+  .item{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#fff}
+  .item-top{display:flex;gap:10px;align-items:flex-start}
+  .item-name{flex:1;font-weight:700}
+  .item-del{flex:none;width:44px;height:44px;border-radius:11px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:18px;color:#b3261e}
+  .item-row{display:grid;grid-template-columns:118px 1fr;gap:10px;margin-top:10px;align-items:end}
+  .qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:11px;overflow:hidden}
+  .qty button{width:38px;height:46px;border:0;background:var(--cream);font-size:20px;font-weight:800;cursor:pointer;color:var(--pine)}
+  .qty input{border:0;text-align:center;padding:10px 2px;font-weight:800}
+  .item-sub{text-align:right;font-size:14px;color:var(--muted)}
+  .item-sub b{display:block;font-size:17px;color:var(--ink)}
+  .price-warn{font-size:12px;color:#b3261e;font-weight:700;margin-top:6px;display:none}
+  .totals{border-top:2px dashed var(--line);margin-top:16px;padding-top:14px}
+  .trow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;font-size:15px}
+  .trow .ongkir{width:140px}
+  .trow.grand{font-size:20px;font-weight:900;color:var(--pine);padding-top:10px}
+  .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .tab{flex:1;min-height:50px;border-radius:13px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:800;cursor:pointer;color:var(--muted)}
+  .tab.active{background:var(--pine);color:var(--lime);border-color:var(--pine)}
+  pre.output{white-space:pre-wrap;word-break:break-word;background:#0f2a20;color:#e9f5ec;border-radius:16px;padding:18px;font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:14px;line-height:1.65;min-height:300px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;font-weight:700;padding:13px 20px;border-radius:999px;transition:transform .25s;z-index:50;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  footer{padding:0 0 44px;color:var(--muted);font-size:13px}
+  .foot-card{border:1.5px dashed #c9c0a3;border-radius:16px;padding:18px;background:#fffdf6}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="topbar">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z" fill="#0b3d2e"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="#0b3d2e" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        SuaraJadiOrder
+      </div>
+      <span class="badge-demo">Prototipe Demo</span>
+    </div>
+    <h1>Voice note berantakan.<br><span class="hl">Pesanan jadi rapi.</span></h1>
+    <p class="hero-sub">Seller UMKM terima pesanan lewat voice note WhatsApp tiap hari. Di sini transkripnya diubah jadi pesanan terstruktur, invoice, dan draft follow-up — siap kirim dalam hitungan detik.</p>
+    <ul class="hero-points">
+      <li><b>1</b> tempel transkrip</li>
+      <li><b>2</b> cek &amp; edit pesanan</li>
+      <li><b>3</b> copy invoice / follow-up</li>
+    </ul>
+    <p class="honest"><b>Jujur soal demo ini:</b> yang bekerja di halaman ini adalah parser transkrip di browser. Transkripsi voice asli (rencana: AssemblyAI) <b>belum terhubung</b>, belum ada backend, akun, atau pembayaran. Nama produk masih working title.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <div>
+      <section class="card" aria-label="Langkah 1 transkrip">
+        <span class="step-tag"><span class="n">1</span> Transkrip voice note</span>
+        <h2>Tempel transkrip pesanan</h2>
+        <p class="hint">Atau coba contoh siap klik — kopi, kue, dan fashion. Teks bebas sederhana juga bisa, lalu hasilnya tetap bisa diedit.</p>
+        <div class="examples">
+          <button class="chip" data-ex="0" type="button">Contoh: Kopi &amp; bahan</button>
+          <button class="chip" data-ex="1" type="button">Contoh: Kue &amp; snack</button>
+          <button class="chip" data-ex="2" type="button">Contoh: Fashion</button>
+        </div>
+        <label class="flabel" for="transcript">Transkrip</label>
+        <textarea id="transcript" placeholder="Contoh: Halo kak, saya Rina. Mau pesan kopi arabika 2 kilo dan gula aren 3 bungkus. Kirim ke Jalan Merdeka nomor 10 Bandung."></textarea>
+        <button class="btn btn-primary" id="parseBtn" type="button">Ubah jadi pesanan →</button>
+        <p class="parse-note" id="parseNote" role="status"></p>
+      </section>
+
+      <section class="card" style="margin-top:22px" aria-label="Langkah 2 pesanan terstruktur">
+        <span class="step-tag"><span class="n">2</span> Pesanan terstruktur</span>
+        <h2>Cek, edit, beres</h2>
+        <p class="hint">Semua field bisa diubah. Harga satuan terisi dari kamus contoh — ganti sesuai harga toko Bos.</p>
+        <div class="fields">
+          <div><label class="flabel" for="buyer">Nama pembeli</label><input type="text" id="buyer" placeholder="Nama pembeli"></div>
+          <div><label class="flabel" for="shop">Nama toko (untuk invoice)</label><input type="text" id="shop" value="Toko Berkah UMKM"></div>
+          <div class="full"><label class="flabel" for="address">Alamat kirim</label><input type="text" id="address" placeholder="Alamat pengiriman"></div>
+          <div class="full"><label class="flabel" for="notes">Catatan</label><input type="text" id="notes" placeholder="Catatan pesanan"></div>
+        </div>
+        <div id="items"></div>
+        <button class="btn btn-ghost" id="addItem" type="button" style="width:100%">+ Tambah item manual</button>
+        <div class="totals">
+          <div class="trow"><span>Subtotal</span><b id="subtotal">Rp0</b></div>
+          <div class="trow"><span>Ongkos kirim (Rp)</span><input type="number" class="ongkir" id="ongkir" value="10000" min="0" step="500"></div>
+          <div class="trow grand"><span>Total bayar</span><span id="grand">Rp0</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-output">
+      <section class="card" aria-label="Langkah 3 hasil">
+        <span class="step-tag"><span class="n">3</span> Siap kirim</span>
+        <h2>Invoice &amp; follow-up</h2>
+        <p class="hint">Berubah otomatis setiap Bos mengedit pesanan di sebelah kiri.</p>
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="tabInvoice" type="button">Invoice</button>
+          <button class="tab" id="tabFollow" type="button">Follow-up WhatsApp</button>
+        </div>
+        <pre class="output" id="output"></pre>
+        <div class="actions">
+          <button class="btn btn-primary" id="copyBtn" type="button" style="margin-top:0">Copy teks</button>
+          <button class="btn btn-ghost" id="downloadBtn" type="button">Download .txt</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <div class="foot-card">
+    <b>Batas prototipe ini:</b> parser aturan sederhana di browser (bukan AI), harga contoh dari kamus kecil, tidak menyimpan data, tidak terhubung WhatsApp/AssemblyAI/pembayaran. Langkah berikutnya setelah sample disetujui: interview seller nyata, lalu transkripsi voice asli dan akun seller. Nama “SuaraJadiOrder” adalah working title — wajib cek clash brand/trademark sebelum publish.
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const EXAMPLES = [
+  "Halo kak, saya Rina dari Bandung. Mau pesan kopi arabika 2 kilo, gula aren 3 bungkus, sama susu segar 5 liter ya. Kirim ke Jalan Merdeka nomor 10 Bandung. Catatan: kopi digiling medium, jangan terlalu halus.",
+  "Assalamualaikum, ini Bu Sari. Pesan risoles mayo 20 pcs, pastel 15 pcs, dan kue lapis 2 loyang buat hari Sabtu. Antar ke Perumahan Griya Asri Blok C nomor 5 Yogyakarta. Tolong jangan pedas ya.",
+  "Kak, saya Dimas. Order kaos polos hitam 3 pcs ukuran L, hoodie abu 1 pcs, dan topi 2 pcs. Alamatnya Jalan Sudirman nomor 88 Jakarta Selatan. Catatan: kaosnya yang lengan panjang."
+];
+const PRICE_BOOK = [
+  [/kopi/, 95000], [/gula aren/, 25000], [/susu/, 18000],
+  [/risoles/, 3500], [/pastel/, 3000], [/kue lapis/, 65000],
+  [/kaos/, 75000], [/hoodie/, 185000], [/topi/, 55000],
+  [/madu/, 120000], [/beras/, 75000], [/telur/, 28000], [/sambal/, 35000]
+];
+const NUM_WORDS = {satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9,sepuluh:10,sebelas:11,selusin:12};
+const UNITS = "kilo|kg|gram|ons|bungkus|pcs|liter|loyang|box|pak|botol|lusin|buah|porsi|pack|kaleng|ikat|lembar";
+let state = { items: [] };
+let activeTab = "invoice";
+
+const $ = id => document.getElementById(id);
+const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+
+function cleanItemName(raw){
+  let s = " " + raw.toLowerCase().trim() + " ";
+  s = s.replace(/.*\b(mau pesan|mau order|pesan|order|beli|minta|tolong|kak|halo|assalamualaikum)\b/g, " ");
+  s = s.replace(/\b(sama|dan|juga|ya|dong|buat|untuk|ukuran [a-z]+)\b/g, " ");
+  s = s.replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  // keep last up-to-4 words: item names sit right before the quantity
+  const words = s.split(" ").filter(Boolean);
+  return cap(words.slice(-4).join(" "));
+}
+function priceFor(name){
+  const low = name.toLowerCase();
+  for (const [re, p] of PRICE_BOOK) if (re.test(low)) return p;
+  return 0;
+}
+function parseTranscript(text){
+  const t = " " + text.replace(/\s+/g, " ").trim() + " ";
+  // buyer
+  let buyer = "";
+  let m = t.match(/\bsaya ([A-Z][a-z]+)/) || t.match(/\bini (?:Bu |Pak |Mbak |Mas )?([A-Z][a-z]+)/) || t.match(/\bnama saya ([A-Z][a-z]+)/);
+  if (m) buyer = m[1];
+  // address
+  let address = "";
+  m = t.match(/(?:kirim ke|antar ke|alamatnya|alamat)[: ]+(.+?)(?:\.\s*(?:catatan|tolong)|$)/i);
+  if (m) address = cap(m[1].trim().replace(/\.$/, ""));
+  // notes
+  let notes = "";
+  m = t.match(/catatan[: ]+(.+?)\.?\s*$/i) || t.match(/\btolong (.+?)\.?\s*$/i);
+  if (m) notes = cap(m[1].trim());
+  // items: "<name> <qty> <unit>" and "<qty> <unit> <name>"
+  const items = [];
+  const numAlt = "(\\d+|" + Object.keys(NUM_WORDS).join("|") + ")";
+  // Format "pesan 5 box sambal" (jumlah dulu) vs "pesan sambal 5 box" (nama dulu)
+  const qtyFirst = new RegExp("\\b(pesan|order|beli)\\s+" + numAlt + "\\s*(" + UNITS + ")\\b", "i").test(t);
+  const reA = new RegExp("([a-zA-Z][a-zA-Z ]*?)\\s+" + numAlt + "\\s*(" + UNITS + ")\\b", "gi");
+  let mm;
+  if (!qtyFirst){
+    while ((mm = reA.exec(t)) !== null){
+      const name = cleanItemName(mm[1]);
+      const qty = NUM_WORDS[mm[2].toLowerCase()] || parseInt(mm[2], 10);
+      if (name && qty > 0) items.push({ name, qty, unit: mm[3].toLowerCase(), price: priceFor(name) });
+    }
+  }
+  if (!items.length){
+    const reB = new RegExp(numAlt + "\\s*(" + UNITS + ")\\s+([a-zA-Z][a-zA-Z ]*?)(?=,| dan | sama |\\.|$)", "gi");
+    while ((mm = reB.exec(t)) !== null){
+      const name = cleanItemName(mm[3]);
+      const qty = NUM_WORDS[mm[1].toLowerCase()] || parseInt(mm[1], 10);
+      if (name && qty > 0) items.push({ name, qty, unit: mm[2].toLowerCase(), price: priceFor(name) });
+    }
+  }
+  return { buyer, address, notes, items };
+}
+
+function renderItems(){
+  const box = $("items"); box.innerHTML = "";
+  state.items.forEach((it, i) => {
+    const div = document.createElement("div"); div.className = "item";
+    div.innerHTML =
+      '<div class="item-top"><input type="text" class="item-name" value="" aria-label="Nama item">' +
+      '<button class="item-del" type="button" aria-label="Hapus item">✕</button></div>' +
+      '<div class="item-row"><div><label class="flabel">Jumlah (' + it.unit + ')</label>' +
+      '<div class="qty"><button type="button" data-d="-1">−</button><input type="number" class="q" min="1" value="' + it.qty + '"><button type="button" data-d="1">+</button></div></div>' +
+      '<div><label class="flabel">Harga satuan (Rp)</label><input type="number" class="p" min="0" step="500" value="' + it.price + '"></div></div>' +
+      '<div class="item-sub">Subtotal item<b>' + rp(it.qty * it.price) + '</b></div>' +
+      '<p class="price-warn">Harga belum terisi — isi harga satuan toko Bos.</p>';
+    const nameIn = div.querySelector(".item-name"); nameIn.value = it.name;
+    nameIn.addEventListener("input", () => { it.name = nameIn.value; renderOutput(); });
+    div.querySelector(".item-del").addEventListener("click", () => { state.items.splice(i, 1); renderItems(); renderTotals(); });
+    const qIn = div.querySelector(".q"), pIn = div.querySelector(".p");
+    qIn.addEventListener("input", () => { it.qty = Math.max(1, parseInt(qIn.value || "1", 10)); renderItems(); renderTotals(); });
+    pIn.addEventListener("input", () => { it.price = Math.max(0, parseInt(pIn.value || "0", 10)); renderTotals(); div.querySelector(".item-sub b").textContent = rp(it.qty * it.price); div.querySelector(".price-warn").style.display = it.price ? "none" : "block"; });
+    div.querySelectorAll(".qty button").forEach(b => b.addEventListener("click", () => {
+      it.qty = Math.max(1, it.qty + parseInt(b.dataset.d, 10)); renderItems(); renderTotals();
+    }));
+    div.querySelector(".price-warn").style.display = it.price ? "none" : "block";
+    box.appendChild(div);
+  });
+  if (!state.items.length){
+    box.innerHTML = '<p class="hint">Belum ada item. Tempel transkrip lalu klik “Ubah jadi pesanan”, atau tambah item manual.</p>';
+  }
+}
+function totals(){
+  const sub = state.items.reduce((a, it) => a + it.qty * it.price, 0);
+  const ong = Math.max(0, parseInt($("ongkir").value || "0", 10));
+  return { sub, ong, grand: sub + ong };
+}
+function renderTotals(){
+  const t = totals();
+  $("subtotal").textContent = rp(t.sub);
+  $("grand").textContent = rp(t.grand);
+  renderOutput();
+}
+function invoiceText(){
+  const t = totals();
+  const d = new Date();
+  const inv = "INV-DEMO-" + d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+  const lines = [];
+  lines.push(($("shop").value || "Toko UMKM").toUpperCase());
+  lines.push("Invoice " + inv + " (demo)");
+  lines.push("Tanggal: " + d.toLocaleDateString("id-ID", {day:"numeric",month:"long",year:"numeric"}));
+  lines.push("Pembeli: " + ($("buyer").value || "-"));
+  if ($("address").value) lines.push("Alamat: " + $("address").value);
+  lines.push("--------------------------------");
+  state.items.forEach(it => {
+    lines.push(it.name);
+    lines.push("  " + it.qty + " " + it.unit + " x " + rp(it.price) + " = " + rp(it.qty * it.price));
+  });
+  lines.push("--------------------------------");
+  lines.push("Subtotal: " + rp(t.sub));
+  lines.push("Ongkir:   " + rp(t.ong));
+  lines.push("TOTAL:    " + rp(t.grand));
+  if ($("notes").value) lines.push("Catatan: " + $("notes").value);
+  lines.push("");
+  lines.push("Terima kasih sudah belanja!");
+  return lines.join("\n");
+}
+function followText(){
+  const t = totals();
+  const name = $("buyer").value || "Kak";
+  const list = state.items.map(it => "• " + it.name + " — " + it.qty + " " + it.unit + " (" + rp(it.qty * it.price) + ")").join("\n");
+  let s = "Halo Kak " + name + ", terima kasih pesanannya 🙏\n\nSaya rekap ya:\n" + list +
+    "\n\nSubtotal: " + rp(t.sub) + "\nOngkir: " + rp(t.ong) + "\n*Total: " + rp(t.grand) + "*";
+  if ($("address").value) s += "\n\nDikirim ke: " + $("address").value;
+  if ($("notes").value) s += "\nCatatan: " + $("notes").value;
+  s += "\n\nKalau sudah benar, silakan transfer ke rekening toko dan kirim bukti transfernya ya Kak. Pesanan kami proses setelah pembayaran terkonfirmasi. Terima kasih!";
+  return s;
+}
+function renderOutput(){
+  $("output").textContent = activeTab === "invoice" ? invoiceText() : followText();
+}
+function runParse(){
+  const text = $("transcript").value.trim();
+  if (!text){ $("parseNote").textContent = "Transkrip masih kosong — tempel teks atau klik salah satu contoh dulu."; return; }
+  const r = parseTranscript(text);
+  if (r.buyer) $("buyer").value = r.buyer;
+  if (r.address) $("address").value = r.address;
+  if (r.notes) $("notes").value = r.notes;
+  state.items = r.items;
+  renderItems(); renderTotals();
+  $("parseNote").textContent = r.items.length
+    ? "Ketemu " + r.items.length + " item" + (r.buyer ? ", pembeli " + r.buyer : "") + ". Cek harga & jumlahnya, semua bisa diedit."
+    : "Item belum ketemu dari teks itu. Coba format “… kopi arabika 2 kilo, gula aren 3 bungkus …” atau tambah item manual di bawah.";
+}
+function toast(msg){
+  const el = $("toast"); el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+document.querySelectorAll(".chip").forEach(ch => ch.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  ch.classList.add("active");
+  $("transcript").value = EXAMPLES[parseInt(ch.dataset.ex, 10)];
+  runParse();
+}));
+$("parseBtn").addEventListener("click", runParse);
+$("addItem").addEventListener("click", () => {
+  state.items.push({ name: "Item baru", qty: 1, unit: "pcs", price: 0 });
+  renderItems(); renderTotals();
+});
+["buyer","shop","address","notes","ongkir"].forEach(id => $(id).addEventListener("input", renderTotals));
+$("tabInvoice").addEventListener("click", () => { activeTab = "invoice"; $("tabInvoice").classList.add("active"); $("tabFollow").classList.remove("active"); renderOutput(); });
+$("tabFollow").addEventListener("click", () => { activeTab = "follow"; $("tabFollow").classList.add("active"); $("tabInvoice").classList.remove("active"); renderOutput(); });
+$("copyBtn").addEventListener("click", async () => {
+  const text = $("output").textContent;
+  try { await navigator.clipboard.writeText(text); toast("Teks tersalin — tinggal paste ke WhatsApp."); }
+  catch(e){
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand("copy"); ta.remove();
+    toast("Teks tersalin — tinggal paste ke WhatsApp.");
+  }
+});
+$("downloadBtn").addEventListener("click", () => {
+  const name = activeTab === "invoice" ? "invoice-demo.txt" : "follow-up-demo.txt";
+  const blob = new Blob([$("output").textContent], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast("File " + name + " terunduh.");
+});
+
+// Muat contoh pertama supaya halaman langsung menunjukkan hasil kerja.
+$("transcript").value = EXAMPLES[0];
+document.querySelector('.chip[data-ex="0"]').classList.add("active");
+runParse();
+</script>
+</body>
+</html>
